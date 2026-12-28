@@ -62,7 +62,7 @@ sdk.dir=/duong/dan/toi/Android/sdk
 
 Bản debug có chế độ hạn mức ngắn: trong phần Quản trị, các nút cộng trừ đổi từng 1 phút (bản release đổi từng 5 phút), để thử mốc nhắc và hết giờ mà không phải chờ 2 giờ.
 
-Unit test dùng Robolectric ở chế độ không cần mạng lúc chạy: Gradle tải bộ Android 10 cho Robolectric vào `app/build/robolectric-runtime` ở lần chạy đầu.
+Unit test dùng Robolectric ở chế độ không cần mạng lúc chạy: Gradle tải hai bộ Android cho Robolectric (Android 10 để chạy test, Android 15 để đọc resource) vào `app/build/robolectric-runtime` ở lần chạy đầu.
 
 Repo chưa có instrumentation test. Việc thử cài đặt, điều hướng D-pad và màn hình che trên emulator được làm bằng tay theo danh sách trong báo cáo nghiệm thu.
 

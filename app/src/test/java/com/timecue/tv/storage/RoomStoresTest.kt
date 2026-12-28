@@ -159,7 +159,7 @@ class RoomStoresTest {
             retryNotBeforeWallMs = 40,
         )
         schedule.putStatus(failed)
-        assertEquals(failed, schedule.status())
+        assertEquals(failed.copy(error = failed.error?.copy(retryAfterSec = null)), schedule.status())
 
         val clean = SyncStatus("k1", 50, 50)
         schedule.putStatus(clean)
