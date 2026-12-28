@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:id="@+id/timeup_preview_badge"
+        style="@style/Text.Small"
+        android:text="@string/preview_badge"
+        android:textColor="@color/accent_yellow"
+        android:visibility="gone" />
+
+    <TextView
+        style="@style/Text.Display"
+        android:layout_width="match_parent"
+        android:text="@string/timeup_title" />
+
+    <TextView
+        android:id="@+id/timeup_reason"
+        style="@style/Text.Heading"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/gap" />
+
+    <ScrollView
+        android:id="@+id/timeup_schedule_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_weight="1"
+        android:background="@drawable/scroll_focus_bg"
+        android:focusable="true"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/timeup_schedule"
+            style="@style/Text"
+            android:layout_width="match_parent" />
+    </ScrollView>
+
+    <com.timecue.tv.ui.PinPadView
+        android:id="@+id/timeup_pin"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_weight="1"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/timeup_bonus"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            style="@style/Text.Heading"
+            android:text="@string/timeup_bonus_prompt" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/timeup_bonus_15"
+                style="@style/TvButton"
+                android:text="@string/bonus_15" />
+
+            <Button
+                android:id="@+id/timeup_bonus_30"
+                style="@style/TvButton"
+                android:layout_marginStart="@dimen/gap"
+                android:text="@string/bonus_30" />
+
+            <Button
+                android:id="@+id/timeup_bonus_60"
+                style="@style/TvButton"
+                android:layout_marginStart="@dimen/gap"
+                android:text="@string/bonus_60" />
+
+            <Button
+                android:id="@+id/timeup_bonus_cancel"
+                style="@style/TvButton"
+                android:layout_marginStart="@dimen/gap"
+                android:text="@string/action_cancel" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/timeup_message"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/gap_small"
+        android:textColor="@color/danger"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/timeup_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/timeup_home"
+            style="@style/TvButton"
+            android:text="@string/timeup_home" />
+
+        <Button
+            android:id="@+id/timeup_grant"
+            style="@style/TvButton"
+            android:layout_marginStart="@dimen/gap"
+            android:text="@string/timeup_grant" />
+    </LinearLayout>
+</merge>

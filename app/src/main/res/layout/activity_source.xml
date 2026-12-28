@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Screen">
+
+    <TextView
+        style="@style/Text.Title"
+        android:text="@string/source_title" />
+
+    <TextView
+        style="@style/Text.Secondary"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/gap_small"
+        android:text="@string/source_hint" />
+
+    <EditText
+        android:id="@+id/source_url"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap"
+        android:background="@drawable/scroll_focus_bg"
+        android:hint="@string/source_url_hint"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="textUri"
+        android:minHeight="@dimen/button_min_height"
+        android:padding="12dp"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
+        android:textSize="@dimen/text_small" />
+
+    <LinearLayout
+        android:id="@+id/source_formats"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap"
+        android:orientation="horizontal" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_weight="1"
+        android:background="@drawable/scroll_focus_bg"
+        android:focusable="true"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/source_info"
+            style="@style/Text"
+            android:layout_width="match_parent" />
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/source_check"
+            style="@style/TvButton"
+            android:text="@string/source_check" />
+
+        <Button
+            android:id="@+id/source_save"
+            style="@style/TvButton"
+            android:layout_marginStart="@dimen/gap"
+            android:text="@string/action_save" />
+
+        <Button
+            android:id="@+id/source_sync"
+            style="@style/TvButton"
+            android:layout_marginStart="@dimen/gap"
+            android:text="@string/source_sync" />
+    </LinearLayout>
+</LinearLayout>

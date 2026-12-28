@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="vi">
+    <string name="app_name">Nhắc giờ xem TV</string>
+    <string name="accessibility_summary">Đo thời gian dùng các ứng dụng đã chọn và nhắc khi hết giờ.</string>
+    <string name="accessibility_description">Nhắc giờ xem TV dùng quyền này để biết ứng dụng nào đang mở trên màn hình, đo thời gian dùng các ứng dụng phụ huynh đã chọn, hiện lời nhắc và màn hình hết giờ. Ứng dụng chỉ nhận tên ứng dụng đang mở. Ứng dụng không đọc nội dung trên màn hình, không đọc nội dung bạn gõ và không gửi dữ liệu sử dụng ra ngoài TV.</string>
+
+    <string name="action_cancel">Hủy</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_add">Thêm</string>
+    <string name="action_start">Bắt đầu</string>
+    <string name="action_continue">Tiếp tục</string>
+    <string name="action_later">Để sau</string>
+    <string name="action_skip">Bỏ qua</string>
+    <string name="action_recheck">Kiểm tra lại</string>
+    <string name="action_finish">Hoàn tất</string>
+    <string name="value_off">Tắt</string>
+    <string name="stepper_minus">−</string>
+    <string name="stepper_plus">+</string>
+    <string name="list_separator">", "</string>
+    <string name="list_separator_dot">" · "</string>
+
+    <plurals name="duration_minutes">
+        <item quantity="other">%1$d phút</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="other">%1$d giờ</item>
+    </plurals>
+    <string name="duration_hours_minutes">%1$s %2$s</string>
+    <plurals name="day_count">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
+    <string name="time_none">chưa có</string>
+    <string name="pattern_date" translatable="false">dd/MM/yyyy</string>
+    <string name="pattern_date_time" translatable="false">HH:mm dd/MM/yyyy</string>
+    <string name="day_label">%1$s, %2$s</string>
+    <string-array name="weekdays">
+        <item>Thứ Hai</item>
+        <item>Thứ Ba</item>
+        <item>Thứ Tư</item>
+        <item>Thứ Năm</item>
+        <item>Thứ Sáu</item>
+        <item>Thứ Bảy</item>
+        <item>Chủ nhật</item>
+    </string-array>
+
+    <string name="period_morning">Sáng</string>
+    <string name="period_afternoon">Chiều</string>
+    <string name="period_evening">Tối</string>
+    <string name="schedule_not_configured">Chưa cấu hình nguồn lịch</string>
+    <string name="schedule_never_loaded">Chưa tải được lịch</string>
+    <string name="schedule_no_record">Chưa có lịch ngày mai</string>
+    <string name="schedule_day_off">Nghỉ học</string>
+    <string name="schedule_saved_copy">(Lịch đã lưu)</string>
+    <string name="schedule_period_line">%1$s: %2$s</string>
+    <string name="schedule_note">Ghi chú: %1$s</string>
+    <string name="schedule_with_heading">Lịch ngày mai\n%1$s</string>
+
+    <string name="preview_badge">BẢN XEM THỬ · dữ liệu mô phỏng, không tính giờ thật</string>
+    <string name="preview_reminder">Xem thử lời nhắc</string>
+    <string name="preview_time_up">Xem thử hết giờ</string>
+    <string name="preview_schedule_sample">Thứ Ba, 29/12/2026\nSáng: Toán, Ngữ văn, Tiếng Anh\nChiều: Vật lý, Thể dục\nGhi chú: Mang theo thước kẻ</string>
+
+    <string name="reminder_title_milestone">Đến giờ nghỉ mắt rồi!</string>
+    <string name="reminder_title_near_end">Sắp hết giờ xem rồi!</string>
+    <string name="reminder_usage">Đã dùng %1$s / giới hạn %2$s</string>
+    <plurals name="reminder_countdown">
+        <item quantity="other">Tự đóng sau %1$d giây</item>
+    </plurals>
+    <string name="reminder_continue">Tiếp tục xem</string>
+
+    <string name="timeup_title">Hết giờ xem hôm nay rồi!</string>
+    <string name="timeup_no_time">Hôm nay không có giờ xem.</string>
+    <string name="timeup_reason">Hôm nay đã dùng %1$s, hết giới hạn %2$s.</string>
+    <string name="timeup_reason_with_bonus">%1$s Đã được cấp thêm %2$s.</string>
+    <string name="timeup_home">Về màn hình chính</string>
+    <string name="timeup_grant">Phụ huynh cấp thêm giờ</string>
+    <string name="timeup_pin_prompt">Phụ huynh nhập PIN để cấp thêm giờ</string>
+    <string name="timeup_bonus_prompt">Cấp thêm bao nhiêu phút cho hôm nay?</string>
+    <string name="timeup_grant_failed">Không lưu được lần cấp giờ này. Hãy thử lại.</string>
+    <string name="timeup_home_failed">Không tự về được màn hình chính. Hãy bấm phím Home trên điều khiển.</string>
+    <string name="bonus_15">15 phút</string>
+    <string name="bonus_30">30 phút</string>
+    <string name="bonus_60">60 phút</string>
+
+    <string name="pin_key_delete">Xóa</string>
+    <string name="pin_key_done">Xong</string>
+    <string name="pin_dot" translatable="false">●</string>
+    <string name="pin_checking">Đang kiểm tra…</string>
+    <string name="pin_prompt_parent">Nhập PIN phụ huynh</string>
+    <string name="pin_prompt_current">Nhập PIN hiện tại</string>
+    <string name="pin_prompt_new">Nhập PIN mới (4 đến 8 chữ số)</string>
+    <string name="pin_prompt_repeat">Nhập lại PIN mới để xác nhận</string>
+    <string name="pin_mismatch">Hai lần nhập không giống nhau. Hãy nhập lại PIN mới.</string>
+    <string name="pin_invalid_format">PIN phải gồm 4 đến 8 chữ số.</string>
+    <plurals name="pin_wrong">
+        <item quantity="other">Sai PIN. Còn %1$d lần thử.</item>
+    </plurals>
+    <plurals name="pin_locked">
+        <item quantity="other">Nhập sai quá 5 lần. Thử lại sau %1$d giây.</item>
+    </plurals>
+    <string name="pin_forgot_note">Quên PIN: vào Cài đặt của TV → Ứng dụng → Nhắc giờ xem TV → Xóa dữ liệu. Việc này xóa PIN, mọi cấu hình, lịch đã lưu và số liệu sử dụng; sau đó phải thiết lập lại từ đầu và cấp lại quyền.</string>
+    <string name="change_pin_title">Đổi PIN</string>
+
+    <string name="main_today">Hôm nay</string>
+    <string name="main_tomorrow">Lịch ngày mai</string>
+    <string name="main_admin">Quản trị</string>
+    <string name="main_setup">Kiểm tra quyền</string>
+    <string name="main_used">Đã dùng %1$s</string>
+    <string name="main_remaining">Còn lại %1$s</string>
+    <string name="main_progress">%1$s / %2$s</string>
+    <string name="main_progress_bonus">%1$s / %2$s (gồm %3$s được cấp thêm)</string>
+    <string name="app_usage_item">%1$s: %2$s</string>
+    <string name="monitor_interrupted">Giám sát đang gián đoạn: chưa bật quyền Trợ năng hoặc dịch vụ chưa chạy. Lúc này ứng dụng không đo và không giới hạn giờ. Bấm Kiểm tra quyền.</string>
+    <string name="monitor_no_apps">Giám sát đang chạy nhưng chưa chọn ứng dụng nào để giới hạn.</string>
+    <string name="monitor_limited">Giám sát đang chạy ở mức hạn chế: thiếu quyền Truy cập dữ liệu sử dụng.</string>
+    <plurals name="monitor_active">
+        <item quantity="other">Giám sát đang hoạt động cho %1$d ứng dụng.</item>
+    </plurals>
+
+    <string name="admin_subtitle">Phiên quản trị tự đóng sau 5 phút không thao tác hoặc khi rời phần quản trị.</string>
+    <string name="menu_reminders">Mốc nhắc và bản xem thử</string>
+    <string name="menu_stats">Thống kê 7 ngày</string>
+
+    <string name="limits_title">Hạn mức mỗi ngày</string>
+    <string name="limits_subtitle">Thay đổi có hiệu lực ngay khi bấm. Đặt 0 phút để khóa các ứng dụng đã chọn cả ngày.</string>
+    <string name="limits_general">Mức chung</string>
+    <string name="limits_follow_general">Theo mức chung</string>
+
+    <string name="reminders_title">Mốc nhắc</string>
+    <string name="reminders_subtitle">Mỗi mốc nhắc một lần trong ngày khi tổng thời gian dùng chạm mốc. Chỉ mốc nhỏ hơn hạn mức của ngày mới được áp dụng.</string>
+    <string name="reminders_warning_label">Nhắc trước khi hết giờ</string>
+    <string name="reminders_marks_heading">Các mốc nhắc</string>
+    <string name="reminders_no_marks">Chưa có mốc nào.</string>
+    <string name="reminders_mark_item">Sau %1$s</string>
+    <string name="reminders_mark_inactive">Sau %1$s (không nhỏ hơn mức chung)</string>
+    <string name="reminders_new_mark">Mốc mới</string>
+
+    <string name="apps_title">Ứng dụng cần giới hạn</string>
+    <string name="apps_subtitle">Các ứng dụng được chọn dùng chung một hạn mức mỗi ngày. Thay đổi có hiệu lực ngay khi bấm.</string>
+    <string name="apps_none_found">Không tìm thấy ứng dụng nào trên TV.</string>
+    <string name="apps_missing">%1$s (không còn trên máy)</string>
+    <string name="app_checked">"☑  %1$s"</string>
+    <string name="app_unchecked">"☐  %1$s"</string>
+
+    <string name="stats_title">Thống kê 7 ngày · thời gian sử dụng app</string>
+    <string name="stats_subtitle">Thời gian sử dụng app là lúc một ứng dụng đã chọn đang mở trên màn hình và màn hình đang bật. Video tạm dừng trong ứng dụng vẫn được tính. Dữ liệu cũ hơn 30 ngày tự xóa.</string>
+    <string name="stats_day">%1$s: %2$s</string>
+    <string name="stats_app">"     %1$s: %2$s"</string>
+
+    <string name="diag_title">Chẩn đoán quyền và giám sát</string>
+    <string name="diag_open_accessibility">Mở cài đặt Trợ năng</string>
+    <string name="diag_open_usage">Mở Truy cập dữ liệu sử dụng</string>
+    <string name="diag_self_test">Kiểm tra giám sát</string>
+    <string name="diag_self_test_unavailable">Dịch vụ giám sát chưa kết nối nên chưa thử được. Hãy bật quyền Trợ năng trước.</string>
+    <string name="diag_accessibility_on">Quyền Trợ năng: đã bật</string>
+    <string name="diag_accessibility_off">Quyền Trợ năng: chưa bật</string>
+    <string name="diag_service_on">Dịch vụ giám sát: đang kết nối</string>
+    <string name="diag_service_off">Dịch vụ giám sát: chưa kết nối</string>
+    <string name="diag_usage_on">Quyền Truy cập dữ liệu sử dụng: đã cấp</string>
+    <string name="diag_usage_off">Quyền Truy cập dữ liệu sử dụng: chưa cấp</string>
+    <string name="diag_state_full">Ứng dụng đang đo, nhắc và áp dụng giới hạn.</string>
+    <string name="diag_state_limited">Ứng dụng đang đo ở mức hạn chế: chỉ tính từ lúc nhìn thấy ứng dụng được mở lại.</string>
+    <string name="diag_state_not_running">Quyền Trợ năng đã bật nhưng dịch vụ chưa chạy. Hãy tắt rồi bật lại quyền, hoặc khởi động lại TV.</string>
+    <string name="diag_state_interrupted">Giám sát đang gián đoạn. Ứng dụng không đo và không giới hạn giờ cho đến khi bật quyền Trợ năng.</string>
+    <string name="diag_force_stop_note">Nếu ứng dụng bị Buộc dừng trong Cài đặt, TV sẽ tắt quyền Trợ năng của ứng dụng. Khi đó cần mở lại ứng dụng và bật lại quyền.</string>
+    <string name="diag_recent_events">Sự kiện gần đây:</string>
+    <string name="diag_event_line">"  %1$s  %2$s"</string>
+    <string name="diag_kind_unverified_gap">Có khoảng thời gian không quan sát được, không tính</string>
+    <string name="diag_kind_clock_jump">Đồng hồ hệ thống thay đổi</string>
+    <string name="diag_kind_overlay_failed">Không hiện được lời nhắc hoặc màn hình hết giờ</string>
+    <string name="diag_kind_home_failed">Không tự về được màn hình chính</string>
+    <string name="diag_kind_service_connected">Dịch vụ giám sát bắt đầu</string>
+    <string name="diag_kind_service_stopped">Dịch vụ giám sát dừng</string>
+    <string name="diag_kind_usage_access_missing">Thiếu quyền Truy cập dữ liệu sử dụng</string>
+
+    <string name="permission_accessibility_purpose">Quyền Trợ năng cho ứng dụng biết ứng dụng nào đang mở trên màn hình, để đo thời gian dùng các ứng dụng đã chọn, hiện lời nhắc và màn hình hết giờ. Ứng dụng chỉ nhận tên ứng dụng đang mở, không đọc nội dung trên màn hình và không đọc nội dung bạn gõ.</string>
+    <string name="permission_usage_purpose">Quyền Truy cập dữ liệu sử dụng giúp ứng dụng đối chiếu ứng dụng đang mở và khôi phục đúng trạng thái sau khi TV bật lại. Thiếu quyền này ứng dụng vẫn đo được, nhưng ở mức hạn chế.</string>
+    <string name="permission_usage_adb_hint">TV này không có màn hình cấp quyền Truy cập dữ liệu sử dụng. Có thể cấp từ máy tính bằng lệnh:\nadb shell appops set com.timecue.tv GET_USAGE_STATS allow</string>
+    <string name="permission_granted">Đã cấp quyền.</string>
+    <string name="permission_not_granted">Chưa cấp quyền.</string>
+
+    <string name="setup_step">Thiết lập · bước %1$d/%2$d</string>
+    <string name="setup_welcome_body">Ứng dụng đo thời gian dùng các ứng dụng do phụ huynh chọn (ví dụ YouTube, Netflix), nhắc nghỉ mắt và hiện màn hình hết giờ khi dùng hết hạn mức trong ngày. Lời nhắc còn hiện lịch học ngày mai.\n\nCác bước tiếp theo sẽ giải thích từng quyền trước khi mở cài đặt của TV, sau đó tạo PIN phụ huynh, chọn ứng dụng và nhập nguồn lịch học.\n\nPhạm vi: ứng dụng chỉ kiểm soát các ứng dụng Android TV đã chọn. Cổng HDMI, truyền hình và Cast không nằm trong phạm vi.</string>
+    <string name="setup_accessibility_title">Quyền Trợ năng</string>
+    <string name="setup_accessibility_how">Trong màn hình cài đặt, chọn \"Nhắc giờ xem TV\" rồi bật lên.</string>
+    <string name="setup_accessibility_missing">TV này không mở được màn hình Trợ năng từ ứng dụng. Hãy vào Cài đặt → Trợ năng của TV.</string>
+    <string name="setup_usage_title">Quyền Truy cập dữ liệu sử dụng</string>
+    <string name="setup_usage_how">Trong màn hình cài đặt, chọn \"Nhắc giờ xem TV\" rồi cho phép.</string>
+    <string name="setup_pin_title">PIN phụ huynh</string>
+    <string name="setup_pin_body">PIN gồm 4 đến 8 chữ số, dùng để vào phần quản trị và cấp thêm giờ.</string>
+    <string name="setup_pin_exists">Đã có PIN.</string>
+    <string name="setup_apps_body">Chọn các ứng dụng dùng chung hạn mức mỗi ngày. YouTube và Netflix được chọn sẵn nếu có trên TV; hãy kiểm tra lại danh sách rồi bấm Tiếp tục.</string>
+    <string name="setup_source_later">Có thể bỏ qua và nhập sau trong Quản trị → Nguồn lịch học.</string>
+    <string name="setup_source_check_save">Kiểm tra và lưu</string>
+    <string name="setup_source_retry">%1$s\nSửa URL rồi thử lại, hoặc bấm Bỏ qua để nhập sau.</string>
+    <string name="setup_done_title">Sẵn sàng</string>
+    <string name="setup_done_body">Hạn mức mặc định là 2 giờ mỗi ngày, nhắc nghỉ mắt sau 60 phút và nhắc trước khi hết giờ 5 phút. Có thể đổi trong phần Quản trị.\n\nHãy xem thử lời nhắc và màn hình hết giờ. Nút Kiểm tra giám sát hiện một lời nhắc mẫu qua đúng đường mà ứng dụng dùng khi chạy thật.</string>
+
+    <string name="source_title">Nguồn lịch học</string>
+    <string name="source_hint">Dán URL Raw của file lịch trên GitHub. Mở file trên GitHub, bấm nút Raw rồi chép địa chỉ. Để trống nếu chưa dùng lịch.</string>
+    <string name="source_url_hint" translatable="false">https://raw.githubusercontent.com/OWNER/REPO/main/schedule.json</string>
+    <string name="source_check">Kiểm tra nguồn</string>
+    <string name="source_sync">Đồng bộ ngay</string>
+    <string name="format_auto">Tự nhận dạng</string>
+    <string name="format_json" translatable="false">JSON</string>
+    <string name="format_csv" translatable="false">CSV</string>
+    <string name="source_format_selected">● %1$s</string>
+    <string name="source_format_unselected">○ %1$s</string>
+    <string name="source_checking">Đang kiểm tra nguồn…</string>
+    <string name="source_checking_before_save">Đang kiểm tra nguồn trước khi lưu…</string>
+    <string name="source_syncing">Đang đồng bộ…</string>
+    <string name="source_check_result">Kết quả kiểm tra (chưa lưu, lịch đang dùng không đổi):\n%1$s</string>
+    <string name="source_cleared">Đã bỏ nguồn lịch.</string>
+    <string name="source_saved_loaded">Đã lưu nguồn và tải lịch.</string>
+    <string name="source_saved_no_cache">Đã lưu nguồn. Chưa có lịch; ứng dụng sẽ thử tải lại.</string>
+    <string name="source_unusable">Nguồn chưa dùng được:\n%1$s</string>
+    <string name="source_unusable_title">Nguồn chưa dùng được</string>
+    <string name="source_save_anyway_message">%1$s\n\nVẫn lưu URL này? Lịch của nguồn cũ sẽ bị bỏ và TV chưa có lịch cho đến khi tải được nguồn mới.</string>
+    <string name="source_save_anyway">Vẫn lưu</string>
+    <string name="source_valid">Nguồn hợp lệ. Định dạng %1$s, %2$s.</string>
+    <string name="source_valid_empty">Lịch hợp lệ nhưng chưa có ngày nào.</string>
+    <string name="source_updated_at">updatedAt trong file: %1$s</string>
+    <string name="source_info_url">URL đang dùng: %1$s</string>
+    <string name="source_info_mode">Chế độ định dạng: %1$s</string>
+    <string name="source_info_no_cache">Lịch đã lưu: chưa có</string>
+    <string name="source_info_format">Định dạng nhận diện: %1$s</string>
+    <string name="source_info_days">Số ngày trong lịch: %1$s</string>
+    <string name="source_info_fetched">Tải dữ liệu hợp lệ gần nhất: %1$s</string>
+    <string name="source_info_checked">Kiểm tra gần nhất: %1$s</string>
+    <string name="source_info_error">Lỗi gần nhất: %1$s</string>
+    <string name="source_info_showing_cache">Đang hiển thị lịch đã lưu.</string>
+
+    <string name="sync_not_configured">Chưa lưu nguồn lịch nào.</string>
+    <plurals name="sync_updated">
+        <item quantity="other">Đã tải lịch mới: %1$d ngày.</item>
+    </plurals>
+    <string name="sync_unchanged">Lịch không đổi so với lần tải trước.</string>
+    <string name="sync_failed_keeping_cache">%1$s\nĐang giữ lịch đã lưu gần nhất.</string>
+    <string name="sync_waiting">Máy chủ yêu cầu chờ trước khi tải lại.</string>
+    <string name="sync_superseded">Nguồn lịch vừa được đổi; kết quả của nguồn cũ đã bị bỏ.</string>
+
+    <string name="sync_invalid_url">URL nguồn lịch không hợp lệ.</string>
+    <string name="sync_offline">Không có mạng hoặc không kết nối được tới GitHub.</string>
+    <string name="sync_timeout">GitHub phản hồi quá chậm.</string>
+    <string name="sync_tls">Không xác minh được chứng chỉ bảo mật của máy chủ.</string>
+    <string name="sync_not_found">Không tìm thấy file lịch (404). Hãy kiểm tra lại URL, tên nhánh và tên file.</string>
+    <string name="sync_rate_limited">GitHub đang giới hạn số lần tải (429). Ứng dụng sẽ thử lại sau.</string>
+    <string name="sync_server">Máy chủ GitHub đang lỗi. Ứng dụng sẽ thử lại sau.</string>
+    <string name="sync_http_other">Máy chủ trả về phản hồi không dùng được.</string>
+    <string name="sync_redirect">Máy chủ chuyển hướng tới địa chỉ không được phép.</string>
+    <string name="sync_too_large">File lịch lớn hơn 512 KiB.</string>
+    <string name="sync_html">Địa chỉ này trả về trang web, không phải file lịch. Hãy dùng URL Raw.</string>
+    <string name="sync_format">File lịch sai định dạng.</string>
+    <string name="error_http_status">(HTTP %1$s)</string>
+    <string name="error_with_detail">%1$s %2$s</string>
+
+    <string name="url_empty">Chưa nhập URL.</string>
+    <string name="url_malformed">URL không hợp lệ.</string>
+    <string name="url_not_https">URL phải bắt đầu bằng https://.</string>
+    <string name="url_github_page">Đây là trang xem file trên GitHub. Hãy mở file, bấm nút Raw rồi chép URL bắt đầu bằng https://raw.githubusercontent.com/.</string>
+    <string name="url_wrong_host">Chỉ nhận URL trên raw.githubusercontent.com.</string>
+    <string name="url_has_port">URL không được ghi cổng riêng.</string>
+    <string name="url_has_user_info">URL không được chứa tên đăng nhập.</string>
+    <string name="url_has_query">URL không được chứa dấu ? và tham số.</string>
+    <string name="url_has_fragment">URL không được chứa dấu #.</string>
+    <string name="url_empty_path">URL thiếu đường dẫn tới file lịch.</string>
+
+    <string name="problem_not_utf8">File không phải văn bản UTF-8.</string>
+    <string name="problem_unknown_format">Không nhận dạng được file là JSON hay CSV. Hãy chọn định dạng trong phần quản trị.</string>
+    <string name="problem_date_shape">Ngày \"%1$s\" không đúng dạng YYYY-MM-DD.</string>
+    <string name="problem_date_not_exist">Ngày \"%1$s\" không tồn tại.</string>
+    <string name="problem_duplicate_date">Ngày %1$s bị lặp lại.</string>
+    <string name="problem_duplicate_period">Ngày %1$s buổi %2$s bị lặp lại.</string>
+    <string name="problem_invalid_period">Buổi \"%1$s\" của ngày %2$s không hợp lệ. Chỉ nhận Sáng, Chiều, Tối.</string>
+    <string name="problem_note_conflict">Ngày %1$s có hai ghi chú khác nhau.</string>
+    <string name="problem_too_many_days">Lịch có %1$s ngày, tối đa %2$s ngày.</string>
+    <string name="problem_too_many_subjects">Ngày %1$s có quá %2$s môn trong một buổi.</string>
+    <string name="problem_empty_subject">Ngày %1$s có tên môn rỗng.</string>
+    <string name="problem_subject_too_long">Ngày %1$s có tên môn dài quá %2$s ký tự.</string>
+    <string name="problem_note_too_long">Ghi chú ngày %1$s dài quá %2$s ký tự.</string>
+    <string name="problem_json_syntax">JSON lỗi cú pháp.</string>
+    <string name="problem_json_not_object">JSON phải là một đối tượng có trường \"schedule\".</string>
+    <string name="problem_schema_version">schemaVersion %1$s chưa được hỗ trợ. Ứng dụng chỉ đọc phiên bản 1.</string>
+    <string name="problem_schema_version_type">schemaVersion phải là số.</string>
+    <string name="problem_timezone_invalid">timezone \"%1$s\" không hợp lệ.</string>
+    <string name="problem_timezone_mismatch">timezone phải là Asia/Ho_Chi_Minh.</string>
+    <string name="problem_updated_at">updatedAt phải theo ISO 8601 có múi giờ, ví dụ 2026-12-28T19:00:00+07:00.</string>
+    <string name="problem_schedule_not_array">Trường \"schedule\" phải là một mảng.</string>
+    <string name="problem_record_not_object">Mỗi bản ghi trong \"schedule\" phải là một đối tượng.</string>
+    <string name="problem_record_mixed">Một bản ghi không được dùng cả dạng theo ngày và dạng theo buổi.</string>
+    <string name="problem_file_mixed">Một file chỉ dùng một dạng bản ghi: theo ngày hoặc theo buổi.</string>
+    <string name="problem_field_missing">Bản ghi thiếu trường \"%1$s\".</string>
+    <string name="problem_field_not_string">Trường \"%1$s\" phải là chuỗi.</string>
+    <string name="problem_field_not_array">Trường \"%1$s\" phải là mảng tên môn.</string>
+    <string name="problem_field_item_not_string">Trường \"%1$s\" chỉ chứa tên môn dạng chuỗi.</string>
+    <string name="problem_csv_syntax">CSV lỗi cú pháp.</string>
+    <string name="problem_csv_no_header">CSV thiếu dòng tiêu đề.</string>
+    <string name="problem_csv_header_columns">Dòng tiêu đề CSV phải có các cột date, period, subjects.</string>
+</resources>

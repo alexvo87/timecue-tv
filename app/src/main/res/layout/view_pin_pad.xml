@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:id="@+id/pin_prompt"
+        style="@style/Text.Heading" />
+
+    <TextView
+        android:id="@+id/pin_dots"
+        style="@style/Text.Display"
+        android:layout_marginTop="@dimen/gap_small"
+        android:letterSpacing="0.3"
+        android:minHeight="56dp" />
+
+    <TextView
+        android:id="@+id/pin_message"
+        style="@style/Text"
+        android:minHeight="28dp"
+        android:textColor="@color/danger" />
+
+    <LinearLayout
+        android:id="@+id/pin_keys"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_small"
+        android:orientation="vertical" />
+</merge>

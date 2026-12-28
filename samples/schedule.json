@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "timezone": "Asia/Ho_Chi_Minh",
+  "updatedAt": "2026-12-28T19:00:00+07:00",
+  "schedule": [
+    {
+      "date": "2026-12-29",
+      "morning": ["Toán", "Ngữ văn", "Tiếng Anh"],
+      "afternoon": ["Vật lý", "Thể dục"],
+      "evening": [],
+      "note": "Mang theo thước kẻ"
+    },
+    {
+      "date": "2026-12-30",
+      "morning": ["Hóa học", "Sinh học", "Lịch sử"],
+      "afternoon": ["Tin học"],
+      "evening": ["Học thêm Tiếng Anh"]
+    },
+    {
+      "date": "2026-12-31",
+      "morning": ["Địa lý", "Toán"],
+      "afternoon": []
+    },
+    {
+      "date": "2027-01-01",
+      "morning": [],
+      "afternoon": [],
+      "evening": [],
+      "note": "Nghỉ Tết Dương lịch"
+    }
+  ]
+}

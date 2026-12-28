@@ -1,0 +1,57 @@
+# Báo cáo nghiệm thu
+
+Ngày ghi: 28/12/2026. Trạng thái dùng trong báo cáo: **Đạt**, **Chưa đạt**, **Chưa thử**.
+
+Ứng dụng chưa được nghiệm thu trên TV Sony. Chưa có ca nào được chạy trên TV thật hoặc emulator.
+
+## Môi trường kiểm tra
+
+| Môi trường | Tình trạng |
+|---|---|
+| Máy build: macOS chip Apple, JDK 17, Gradle 8.11.1, AGP 8.7.3 | Đã dùng |
+| Emulator Android TV API 29 (chỉ có bản x86) | Chưa dùng, sẽ chạy trên máy chip Intel |
+| Sony BRAVIA 4K UR2, Android TV 10 | Chưa dùng |
+
+## Kiểm tra tự động
+
+| Bước | Kết quả |
+|---|---|
+| `:app:assembleDebug` | Đạt, tạo được `app-debug.apk` |
+| `:app:lintDebug` | Đạt, 0 lỗi, 49 cảnh báo |
+| `:app:testDebugUnitTest` | Chưa thử: test đã viết nhưng chưa có lần chạy nào hoàn tất |
+
+Trong 49 cảnh báo lint, 38 cảnh báo là về phiên bản thư viện, plugin và targetSdk có bản mới hơn; phần còn lại là gợi ý về layout và biểu tượng.
+
+Unit test đã viết cho: reducer đo thời gian (ngân sách chung, mốc nhắc, nhắc sắp hết giờ, hết giờ, cấp thêm giờ, nửa đêm, đồng hồ nhảy), suy luận ứng dụng đang mở, PIN và phiên quản trị, đọc JSON chuẩn/JSON cũ/CSV, kiểm tra URL, tải HTTP (200, 304, 404, 429, 5xx, chuyển hướng, quá lớn, HTML, mất mạng), kho lịch (giữ cache khi lỗi, đổi nguồn giữa chừng), lưu trữ Room và chữ hiển thị.
+
+## Ma trận nghiệm thu
+
+"Tự động" là phần logic có unit test tương ứng; "Thiết bị" là kết quả trên TV thật hoặc emulator.
+
+| Ca thử | Tự động | Thiết bị |
+|---|---|---|
+| Cài APK mới, ô ứng dụng, thiết lập và PIN bằng remote | Không áp dụng | Chưa thử |
+| YouTube, Netflix, launcher dùng chung ngân sách | Chưa thử | Chưa thử |
+| Pause video, screensaver, standby rồi wake | Chưa thử | Chưa thử |
+| Mốc nhắc và đếm ngược | Chưa thử | Chưa thử |
+| Hết giờ trên từng ứng dụng đã chọn, video và audio | Chưa thử | Chưa thử |
+| Cấp thêm giờ, reboot, qua nửa đêm | Chưa thử | Chưa thử |
+| Kill tiến trình, force-stop, thu hồi quyền | Chưa thử | Chưa thử |
+| Đồng hồ nhảy và phiên qua nửa đêm | Chưa thử | Chưa thử |
+| Lịch JSON chuẩn, JSON cũ, CSV | Chưa thử | Chưa thử |
+| HTTP 200, 304, offline, 404, 429, file lỗi | Chưa thử | Chưa thử |
+| Ngày nghỉ, thiếu bản ghi, lịch dài, bản xem thử | Chưa thử | Chưa thử |
+| HDMI/tuner/Cast, boot nguội, Home/Back, Netflix DRM | Không áp dụng | Chưa thử |
+
+## Tương thích từng ứng dụng
+
+| Ứng dụng | Kết quả |
+|---|---|
+| YouTube | Chưa thử |
+| Netflix | Chưa thử |
+
+## Việc cần làm khi có thiết bị
+
+1. Chạy `./gradlew :app:testDebugUnitTest` và ghi kết quả vào bảng "Kiểm tra tự động".
+2. Trên emulator Android TV API 29 (máy Intel): cài APK, đi hết màn hình thiết lập bằng D-pad, dùng "Kiểm tra giám sát" và hai bản xem thử, dùng hạn mức ngắn của bản debug để thử mốc nhắc và hết giờ.
+3. Trên TV Sony: lặp lại các ca trong ma trận, đặc biệt quyền Trợ năng sau khi khởi động nguội, standby, và hành vi hết giờ trên YouTube và Netflix.

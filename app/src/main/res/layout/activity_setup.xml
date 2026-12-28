@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Screen">
+
+    <TextView
+        android:id="@+id/setup_step"
+        style="@style/Text.Small" />
+
+    <TextView
+        android:id="@+id/setup_title"
+        style="@style/Text.Title" />
+
+    <ScrollView
+        android:id="@+id/setup_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/setup_body"
+                style="@style/Text"
+                android:layout_width="match_parent" />
+
+            <TextView
+                android:id="@+id/setup_status"
+                style="@style/Text.Heading"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/gap"
+                android:textColor="@color/accent_yellow" />
+
+            <LinearLayout
+                android:id="@+id/setup_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/setup_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap"
+        android:orientation="horizontal" />
+</LinearLayout>

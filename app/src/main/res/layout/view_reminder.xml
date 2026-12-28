@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="680dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/panel_bg"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <TextView
+            android:id="@+id/reminder_preview_badge"
+            style="@style/Text.Small"
+            android:text="@string/preview_badge"
+            android:textColor="@color/accent_yellow"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/reminder_title"
+            style="@style/Text.Display"
+            android:layout_width="match_parent" />
+
+        <TextView
+            android:id="@+id/reminder_usage"
+            style="@style/Text.Heading"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/gap" />
+
+        <ProgressBar
+            android:id="@+id/reminder_progress"
+            style="@style/TvProgress"
+            android:layout_marginTop="@dimen/gap_small" />
+
+        <ScrollView
+            android:id="@+id/reminder_schedule_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginTop="@dimen/gap"
+            android:background="@drawable/scroll_focus_bg"
+            android:focusable="true"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/reminder_schedule"
+                style="@style/Text"
+                android:layout_width="match_parent" />
+        </ScrollView>
+
+        <TextView
+            android:id="@+id/reminder_countdown"
+            style="@style/Text.Secondary"
+            android:layout_marginTop="@dimen/gap" />
+
+        <Button
+            android:id="@+id/reminder_continue"
+            style="@style/TvButton"
+            android:layout_marginTop="@dimen/gap_small"
+            android:text="@string/reminder_continue" />
+    </LinearLayout>
+</merge>

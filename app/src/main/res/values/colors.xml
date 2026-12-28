@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_navy">#0B1F3A</color>
+    <color name="bg_panel">#16325A</color>
+    <color name="bg_scrim">#D90B1F3A</color>
+    <color name="accent_yellow">#FFC83D</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#C3D0E2</color>
+    <color name="text_on_accent">#0B1F3A</color>
+    <color name="progress_track">#2B4A77</color>
+    <color name="danger">#FF8A80</color>
+</resources>
