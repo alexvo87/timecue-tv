@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
 import java.time.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class)
+@Config(application = Application::class, sdk = [29])
 class RoomStoresTest {
 
     private lateinit var db: AppDatabase
@@ -96,6 +96,19 @@ class RoomStoresTest {
         assertEquals(DaySnapshot(old), usage.loadDay(old))
         assertEquals(2000L, usage.loadDay(edge).usedMs)
         assertEquals(3000L, usage.loadDay(today).usedMs)
+    }
+
+    @Test
+    fun `a date far ahead of the stored data removes nothing`() = runBlocking {
+        usage.commit(segment("s1", "app.video", 1000), DaySnapshot(today, firedMilestonesMin = setOf(60)))
+        usage.grantBonus(today, "r1", 15, 1)
+
+        usage.prune(today.plusDays(40))
+
+        val kept = usage.loadDay(today)
+        assertEquals(1000L, kept.usedMs)
+        assertEquals(setOf(60), kept.firedMilestonesMin)
+        assertEquals(15 * 60_000L, kept.bonusMs)
     }
 
     @Test

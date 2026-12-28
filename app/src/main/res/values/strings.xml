@@ -173,6 +173,7 @@
     <string name="diag_kind_service_connected">Dịch vụ giám sát bắt đầu</string>
     <string name="diag_kind_service_stopped">Dịch vụ giám sát dừng</string>
     <string name="diag_kind_usage_access_missing">Thiếu quyền Truy cập dữ liệu sử dụng</string>
+    <string name="diag_kind_store_failed">Không lưu hoặc không đọc được số liệu sử dụng</string>
 
     <string name="permission_accessibility_purpose">Quyền Trợ năng cho ứng dụng biết ứng dụng nào đang mở trên màn hình, để đo thời gian dùng các ứng dụng đã chọn, hiện lời nhắc và màn hình hết giờ. Ứng dụng chỉ nhận tên ứng dụng đang mở, không đọc nội dung trên màn hình và không đọc nội dung bạn gõ.</string>
     <string name="permission_usage_purpose">Quyền Truy cập dữ liệu sử dụng giúp ứng dụng đối chiếu ứng dụng đang mở và khôi phục đúng trạng thái sau khi TV bật lại. Thiếu quyền này ứng dụng vẫn đo được, nhưng ở mức hạn chế.</string>
@@ -189,7 +190,7 @@
     <string name="setup_usage_how">Trong màn hình cài đặt, chọn \"Nhắc giờ xem TV\" rồi cho phép.</string>
     <string name="setup_pin_title">PIN phụ huynh</string>
     <string name="setup_pin_body">PIN gồm 4 đến 8 chữ số, dùng để vào phần quản trị và cấp thêm giờ.</string>
-    <string name="setup_pin_exists">Đã có PIN.</string>
+    <string name="setup_pin_exists">Đã có PIN. Nhập PIN để tiếp tục thiết lập.</string>
     <string name="setup_apps_body">Chọn các ứng dụng dùng chung hạn mức mỗi ngày. YouTube và Netflix được chọn sẵn nếu có trên TV; hãy kiểm tra lại danh sách rồi bấm Tiếp tục.</string>
     <string name="setup_source_later">Có thể bỏ qua và nhập sau trong Quản trị → Nguồn lịch học.</string>
     <string name="setup_source_check_save">Kiểm tra và lưu</string>

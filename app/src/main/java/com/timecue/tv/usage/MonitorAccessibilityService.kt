@@ -53,6 +53,7 @@ class MonitorAccessibilityService : AccessibilityService(), UsageEngine.Host, Ti
     private var overlayGeneration = 0
     private var audioFocusRequest: AudioFocusRequest? = null
     private var homeFallbackTried = false
+    private var homeCheckPending = false
 
     private val displayReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -249,23 +250,32 @@ class MonitorAccessibilityService : AccessibilityService(), UsageEngine.Host, Ti
     }
 
     override fun goHome() {
+        if (homeCheckPending) return
         val accepted = performGlobalAction(GLOBAL_ACTION_HOME)
-        main.postDelayed({
-            if (!overlay.timeUpShowing) return@postDelayed
-            if (!homeFallbackTried) {
-                homeFallbackTried = true
-                runCatching {
-                    startActivity(
-                        Intent(Intent.ACTION_MAIN)
-                            .addCategory(Intent.CATEGORY_HOME)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                    )
-                }
-                main.postDelayed({ if (overlay.timeUpShowing) reportHomeFailed() }, HOME_CHECK_DELAY_MS)
-            } else {
+        afterHomeCheck(if (accepted) HOME_CHECK_DELAY_MS else 0) {
+            if (homeFallbackTried) {
                 reportHomeFailed()
+                return@afterHomeCheck
             }
-        }, if (accepted) HOME_CHECK_DELAY_MS else 0)
+            homeFallbackTried = true
+            runCatching {
+                startActivity(
+                    Intent(Intent.ACTION_MAIN)
+                        .addCategory(Intent.CATEGORY_HOME)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                )
+            }
+            afterHomeCheck(HOME_CHECK_DELAY_MS) { reportHomeFailed() }
+        }
+    }
+
+    private fun afterHomeCheck(delayMs: Long, stillCovered: () -> Unit) {
+        val generation = overlayGeneration
+        homeCheckPending = true
+        main.postDelayed({
+            homeCheckPending = false
+            if (generation == overlayGeneration && overlay.timeUpShowing) stillCovered()
+        }, delayMs)
     }
 
     private fun reportHomeFailed() {

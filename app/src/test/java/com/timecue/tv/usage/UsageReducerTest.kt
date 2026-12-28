@@ -312,10 +312,10 @@ class UsageReducerTest {
 
         val oldDay = h.effects.filterIsInstance<UsageEffect.Persist>()
             .last { it.day.date == LocalDate.of(2026, 12, 28) }
-        assertEquals(29_500, oldDay.segment!!.durationMs)
-        assertEquals(29_500, oldDay.day.usedMs)
+        assertEquals(30_000, oldDay.segment!!.durationMs)
+        assertEquals(30_000, oldDay.day.usedMs)
         assertEquals(LocalDate.of(2026, 12, 29), h.state.day.date)
-        assertEquals(31_000, h.state.usedMs)
+        assertEquals(30_500, h.state.usedMs)
         assertEquals(LocalDate.of(2026, 12, 29), h.state.segment!!.date)
     }
 
@@ -348,19 +348,48 @@ class UsageReducerTest {
     }
 
     @Test
-    fun `a failed overlay is not retried in a loop`() {
+    fun `a failed time-up screen is tried again after a pause, not on every tick`() {
         val config = UsageConfig(dailyLimitMin = 1, milestonesMin = emptyList(), nearEndWarningMin = 0, trackedPackages = setOf(YOUTUBE))
         val h = Harness(config, foreground = YOUTUBE)
         h.tick(60)
         assertEquals(1, h.count<UsageEffect.ShowTimeUp>())
         h.send { UsageEvent.OverlayFailed(it) }
-        h.tick(120)
+        h.tick(9)
         assertEquals(1, h.count<UsageEffect.ShowTimeUp>())
         assertTrue(DiagKind.OVERLAY_FAILED in h.diags())
+        h.tick(1)
+        assertEquals(2, h.count<UsageEffect.ShowTimeUp>())
+        h.tick(60)
+        assertEquals(2, h.count<UsageEffect.ShowTimeUp>())
 
+        h.send { UsageEvent.OverlayFailed(it) }
         h.foreground(LAUNCHER)
         h.foreground(YOUTUBE)
-        assertEquals(2, h.count<UsageEffect.ShowTimeUp>())
+        assertEquals(3, h.count<UsageEffect.ShowTimeUp>())
+    }
+
+    @Test
+    fun `a failed reminder does not stop the time-up screen later`() {
+        val config = UsageConfig(dailyLimitMin = 2, milestonesMin = listOf(1), nearEndWarningMin = 0, trackedPackages = setOf(YOUTUBE))
+        val h = Harness(config, foreground = YOUTUBE)
+        h.tick(60)
+        assertEquals(1, h.count<UsageEffect.ShowReminder>())
+        h.send { UsageEvent.OverlayFailed(it) }
+        h.tick(60)
+        assertEquals(1, h.count<UsageEffect.ShowTimeUp>())
+    }
+
+    @Test
+    fun `a bonus smaller than the overrun shows the time-up screen again with new numbers`() {
+        val config = UsageConfig(dailyLimitMin = 2, milestonesMin = emptyList(), nearEndWarningMin = 0, trackedPackages = setOf(YOUTUBE))
+        val h = Harness(config, foreground = YOUTUBE)
+        h.tick(120)
+        h.send { UsageEvent.ConfigChanged(config.copy(dailyLimitMin = 1), it) }
+        val before = h.count<UsageEffect.ShowTimeUp>()
+        h.send { UsageEvent.BonusApplied(30_000, it) }
+        assertEquals(before + 1, h.count<UsageEffect.ShowTimeUp>())
+        assertEquals(90_000L, h.last<UsageEffect.ShowTimeUp>().limitMs)
+        assertEquals(Cover.TimeUp, h.state.cover)
     }
 
     @Test

@@ -1,6 +1,8 @@
 package com.timecue.tv.parent
 
 import com.timecue.tv.usage.Clock
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.security.MessageDigest
 import java.security.SecureRandom
 import javax.crypto.SecretKeyFactory
@@ -59,24 +61,29 @@ class PinManager(
     private val clock: Clock,
     private val bootCount: () -> Int,
 ) {
+    private val lock = Mutex()
+
     suspend fun hasPin(): Boolean = storage.readPin().hasPin
 
-    suspend fun setInitial(pin: String): PinResult {
-        if (!isValidFormat(pin)) return PinResult.InvalidFormat
+    suspend fun setInitial(pin: String): PinResult = lock.withLock {
+        if (!isValidFormat(pin)) return@withLock PinResult.InvalidFormat
         val state = storage.readPin()
-        if (state.hasPin) return PinResult.Wrong(0)
+        if (state.hasPin) return@withLock PinResult.Wrong(0)
         storage.writePin(withNewPin(PinState(), pin))
-        return PinResult.Ok
+        return@withLock PinResult.Ok
     }
 
-    suspend fun verify(pin: String): PinResult {
+    suspend fun verify(pin: String): PinResult = lock.withLock { check(pin) }
+
+    private suspend fun check(pin: String): PinResult {
         var state = storage.readPin()
         if (!state.hasPin) return PinResult.Wrong(0)
         val remaining = lockRemainingMs(state)
         if (remaining > 0) return PinResult.Locked(remaining)
+        if (!isValidFormat(pin)) return PinResult.InvalidFormat
         if (state.lockUntilWallMs != 0L) state = state.unlocked()
 
-        val ok = isValidFormat(pin) && PinHasher.matches(
+        val ok = PinHasher.matches(
             pin,
             PinHasher.fromHex(state.saltHex!!),
             state.iterations,
@@ -103,12 +110,12 @@ class PinManager(
         return PinResult.Wrong(MAX_ATTEMPTS - fails)
     }
 
-    suspend fun change(oldPin: String, newPin: String): PinResult {
-        if (!isValidFormat(newPin)) return PinResult.InvalidFormat
-        val check = verify(oldPin)
-        if (check != PinResult.Ok) return check
+    suspend fun change(oldPin: String, newPin: String): PinResult = lock.withLock {
+        if (!isValidFormat(newPin)) return@withLock PinResult.InvalidFormat
+        val checked = check(oldPin)
+        if (checked != PinResult.Ok) return@withLock checked
         storage.writePin(withNewPin(storage.readPin(), newPin))
-        return PinResult.Ok
+        return@withLock PinResult.Ok
     }
 
     suspend fun lockRemainingMs(): Long = lockRemainingMs(storage.readPin())

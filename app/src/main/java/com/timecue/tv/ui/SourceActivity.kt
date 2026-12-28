@@ -3,6 +3,7 @@ package com.timecue.tv.ui
 import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AlertDialog
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.timecue.tv.R
 import com.timecue.tv.databinding.ActivitySourceBinding
@@ -34,6 +35,7 @@ class SourceActivity : SessionActivity() {
             formatButtons[option] = button
             binding.sourceFormats.addSpaced(button)
         }
+        binding.sourceUrl.doAfterTextChanged { onUserInteraction() }
         binding.sourceCheck.setOnClickListener { check() }
         binding.sourceSave.setOnClickListener { save() }
         binding.sourceSync.setOnClickListener { sync() }

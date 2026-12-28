@@ -36,6 +36,7 @@ commons-csv = { module = "org.apache.commons:commons-csv", version.ref = "common
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 robolectric-android-all = { module = "org.robolectric:android-all-instrumented", version = "10-robolectric-5803371-i7" }
+robolectric-android-all-compile = { module = "org.robolectric:android-all-instrumented", version = "15-robolectric-12650502-i7" }
 androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTestExtJunit" }

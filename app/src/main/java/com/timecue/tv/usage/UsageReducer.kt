@@ -55,12 +55,17 @@ class UsageReducer(private val newSegmentId: () -> String) {
                     day = s.day.copy(bonusMs = event.totalBonusMs),
                     nearEndFloorMs = s.usedMs,
                 )
+                if (s.cover == Cover.TimeUp && s.exhausted) s = s.copy(cover = Cover.None)
                 forcePersist = true
             }
             is UsageEvent.ReminderClosed ->
                 if (s.cover is Cover.Reminder) s = s.copy(cover = Cover.None)
             is UsageEvent.OverlayFailed -> {
-                s = s.copy(cover = Cover.None, overlayBlocked = true)
+                s = s.copy(
+                    cover = Cover.None,
+                    overlayBlocked = true,
+                    overlayRetryAtElapsedMs = at.elapsedMs + OVERLAY_RETRY_MS,
+                )
                 effects += UsageEffect.Diag(DiagKind.OVERLAY_FAILED)
             }
             is UsageEvent.Stop -> {
@@ -158,7 +163,8 @@ class UsageReducer(private val newSegmentId: () -> String) {
                 s = s.copy(day = day)
                 persistNow = true
             }
-            if (s.cover != Cover.TimeUp && !s.overlayBlocked) {
+            val mayShow = !s.overlayBlocked || at.elapsedMs >= s.overlayRetryAtElapsedMs
+            if (s.cover != Cover.TimeUp && mayShow) {
                 s = s.copy(cover = Cover.TimeUp)
                 effects += UsageEffect.ShowTimeUp(s.usedMs, s.effectiveLimitMs, s.baseLimitMs)
             }
@@ -236,6 +242,7 @@ class UsageReducer(private val newSegmentId: () -> String) {
 
     companion object {
         const val CHECKPOINT_INTERVAL_MS = 10_000L
+        const val OVERLAY_RETRY_MS = 10_000L
 
         const val MAX_VERIFIED_GAP_MS = 15_000L
         const val CLOCK_JUMP_TOLERANCE_MS = 2_000L

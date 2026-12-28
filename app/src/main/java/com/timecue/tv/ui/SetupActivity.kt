@@ -30,6 +30,7 @@ class SetupActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySetupBinding
     private var step = Step.WELCOME
     private var firstPin: String? = null
+    private var pinPassed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,9 +57,12 @@ class SetupActivity : AppCompatActivity() {
         outState.putString(KEY_STEP, step.name)
     }
 
-    private fun next() = show(Step.entries[step.ordinal + 1])
+    private fun next(from: Step) {
+        if (step == from && from != Step.DONE) show(Step.entries[from.ordinal + 1])
+    }
 
-    private fun show(target: Step) {
+    private fun show(requested: Step) {
+        val target = if (requested > Step.PIN && !pinPassed) Step.PIN else requested
         step = target
         binding.setupStep.text = getString(R.string.setup_step, target.ordinal + 1, Step.entries.size)
         binding.setupStatus.text = ""
@@ -102,7 +106,7 @@ class SetupActivity : AppCompatActivity() {
     private fun welcome() {
         binding.setupTitle.setText(R.string.app_name)
         binding.setupBody.setText(R.string.setup_welcome_body)
-        action(R.string.action_start, focus = true) { next() }
+        action(R.string.action_start, focus = true) { next(Step.WELCOME) }
     }
 
     private fun permission(
@@ -114,6 +118,7 @@ class SetupActivity : AppCompatActivity() {
         openRes: Int,
         missingRes: Int,
     ) {
+        val here = step
         binding.setupTitle.setText(titleRes)
         binding.setupBody.text =
             if (settings == null && !granted) paragraphs(purposeRes, missingRes) else paragraphs(purposeRes, howRes)
@@ -123,20 +128,33 @@ class SetupActivity : AppCompatActivity() {
         action(
             if (granted) R.string.action_continue else R.string.action_later,
             focus = granted || settings == null,
-        ) { next() }
+        ) { next(here) }
     }
 
     private fun pin() {
         binding.setupTitle.setText(R.string.setup_pin_title)
         binding.setupBody.text = paragraphs(R.string.setup_pin_body, R.string.pin_forgot_note)
         lifecycleScope.launch {
-            if (graph.pinManager.hasPin()) {
-                binding.setupStatus.setText(R.string.setup_pin_exists)
-                action(R.string.action_continue, focus = true) { next() }
-                return@launch
-            }
             val pad = PinPadView(this@SetupActivity)
             binding.setupContent.addSpaced(pad)
+            if (graph.pinManager.hasPin()) {
+                binding.setupStatus.setText(R.string.setup_pin_exists)
+                pad.prompt = getString(R.string.pin_prompt_parent)
+                pad.onSubmit = { entered ->
+                    pad.message = getString(R.string.pin_checking)
+                    lifecycleScope.launch {
+                        val result = withContext(Dispatchers.Default) { graph.pinManager.verify(entered) }
+                        if (result == PinResult.Ok) {
+                            pinPassed = true
+                            next(Step.PIN)
+                        } else {
+                            pad.message = Texts.pin(this@SetupActivity, result)
+                        }
+                    }
+                }
+                pad.focusFirstKey()
+                return@launch
+            }
             pad.prompt = getString(R.string.pin_prompt_new)
             firstPin = null
             pad.onSubmit = { entered ->
@@ -157,7 +175,8 @@ class SetupActivity : AppCompatActivity() {
                     }
                     else -> lifecycleScope.launch {
                         withContext(Dispatchers.Default) { graph.pinManager.setInitial(entered) }
-                        next()
+                        pinPassed = true
+                        next(Step.PIN)
                     }
                 }
             }
@@ -178,7 +197,7 @@ class SetupActivity : AppCompatActivity() {
             action(R.string.action_continue, focus = true) {
                 lifecycleScope.launch {
                     graph.settings.updateUsageConfig { it.copy(trackedPackages = selected) }
-                    next()
+                    next(Step.APPS)
                 }
             }
         }
@@ -210,8 +229,9 @@ class SetupActivity : AppCompatActivity() {
                 val repository = graph.scheduleRepository
                 when (val outcome = repository.check(url, FormatMode.AUTO)) {
                     is FetchOutcome.Fresh -> {
+                        if (step != Step.SOURCE) return@launch
                         repository.saveSource(url, FormatMode.AUTO, outcome)
-                        next()
+                        next(Step.SOURCE)
                     }
                     is FetchOutcome.Failed -> binding.setupStatus.text = getString(
                         R.string.setup_source_retry,
@@ -221,7 +241,7 @@ class SetupActivity : AppCompatActivity() {
                 }
             }
         }
-        action(R.string.action_skip, focus = true) { next() }
+        action(R.string.action_skip, focus = true) { next(Step.SOURCE) }
     }
 
     private fun done() {

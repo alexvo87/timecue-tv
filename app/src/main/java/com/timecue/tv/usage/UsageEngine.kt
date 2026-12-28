@@ -7,7 +7,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -83,15 +82,15 @@ class UsageEngine(
         job = scope.launch {
             val config = configFlow.first()
             val at = clock.now()
-            val day = store.loadDay(at.date())
+            val day = loadDay(at.date())
             monitor.usageAccess.value = host.hasUsageAccess()
-            if (!monitor.usageAccess.value) store.addDiag(DiagKind.USAGE_ACCESS_MISSING, at.wallMs)
-            store.addDiag(DiagKind.SERVICE_CONNECTED, at.wallMs)
-            store.prune(at.date())
+            if (!monitor.usageAccess.value) diag(DiagKind.USAGE_ACCESS_MISSING)
+            diag(DiagKind.SERVICE_CONNECTED)
+            runCatching { store.prune(at.date()) }
             val foreground = resolver.onUsageEvidence(host.readUsageEvidence())
             apply(reducer.start(config, day, host.readDisplay(), foreground, at))
 
-            launch { configFlow.drop(1).collect { inputs.send(Input.Config(it)) } }
+            launch { configFlow.collect { inputs.send(Input.Config(it)) } }
             launch {
                 var beat = 0
                 while (isActive) {
@@ -165,13 +164,14 @@ class UsageEngine(
             Input.OverlayFailed -> dispatch { UsageEvent.OverlayFailed(it) }
             is Input.Stop -> {
                 dispatch { UsageEvent.Stop(it) }
-                runCatching { store.addDiag(DiagKind.SERVICE_STOPPED, clock.now().wallMs) }
+                diag(DiagKind.SERVICE_STOPPED)
                 input.done.complete(Unit)
             }
         }
     }
 
     private suspend fun reconcile() {
+        val evidence = host.readUsageEvidence()
         val display = host.readDisplay()
         val keepDreaming = state.display == Display.DREAMING && display == Display.INTERACTIVE
         if (display != state.display && !keepDreaming) {
@@ -180,7 +180,7 @@ class UsageEngine(
             dispatch { UsageEvent.Tick(it) }
         }
         monitor.usageAccess.value = host.hasUsageAccess()
-        val foreground = resolver.onUsageEvidence(host.readUsageEvidence())
+        val foreground = resolver.onUsageEvidence(evidence)
         if (foreground != state.foreground) dispatch { UsageEvent.Foreground(foreground, it) }
     }
 
@@ -188,10 +188,20 @@ class UsageEngine(
         val at = clock.now()
         val date = at.date()
         if (date != state.day.date) {
-            apply(reducer.reduce(state, UsageEvent.DayChanged(store.loadDay(date), at)))
+            apply(reducer.reduce(state, UsageEvent.DayChanged(loadDay(date), at)))
             runCatching { store.prune(date) }
         }
         apply(reducer.reduce(state, make(at)))
+    }
+
+    private suspend fun loadDay(date: LocalDate): DaySnapshot =
+        runCatching { store.loadDay(date) }.getOrElse {
+            diag(DiagKind.STORE_FAILED)
+            DaySnapshot(date)
+        }
+
+    private suspend fun diag(kind: DiagKind) {
+        runCatching { store.addDiag(kind, clock.now().wallMs) }
     }
 
     private suspend fun apply(result: UsageReducer.Result) {
@@ -200,10 +210,11 @@ class UsageEngine(
         for (effect in result.effects) {
             when (effect) {
                 is UsageEffect.Persist -> runCatching { store.commit(effect.segment, effect.day) }
+                    .onFailure { diag(DiagKind.STORE_FAILED) }
                 is UsageEffect.ShowReminder -> host.showReminder(effect)
                 is UsageEffect.ShowTimeUp -> host.showTimeUp(effect)
                 UsageEffect.HideOverlay -> host.hideOverlay()
-                is UsageEffect.Diag -> runCatching { store.addDiag(effect.kind, clock.now().wallMs) }
+                is UsageEffect.Diag -> diag(effect.kind)
             }
         }
         monitor.live.value = TodayUsage(

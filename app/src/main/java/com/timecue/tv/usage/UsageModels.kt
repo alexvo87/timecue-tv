@@ -59,6 +59,7 @@ enum class DiagKind {
     SERVICE_CONNECTED,
     SERVICE_STOPPED,
     USAGE_ACCESS_MISSING,
+    STORE_FAILED,
 }
 
 sealed interface UsageEvent {
@@ -98,6 +99,7 @@ data class EngineState(
     val lastPersistElapsedMs: Long,
     val nearEndFloorMs: Long,
     val overlayBlocked: Boolean = false,
+    val overlayRetryAtElapsedMs: Long = 0,
 ) {
     val usedMs: Long get() = day.usedMs
     val baseLimitMs: Long get() = config.baseLimitMs(day.date)

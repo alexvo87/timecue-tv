@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config
 import java.time.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class)
+@Config(application = Application::class, sdk = [29])
 class TextsTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()

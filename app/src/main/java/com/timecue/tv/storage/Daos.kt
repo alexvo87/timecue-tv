@@ -21,12 +21,14 @@ abstract class UsageDao {
     )
     abstract suspend fun totalsBetween(fromDate: String, toDate: String): List<DayPkgTotal>
 
-    @Query(
-        "INSERT INTO usage_segment (id, date, pkg, startWallMs, durationMs) " +
-            "VALUES (:id, :date, :pkg, :startWallMs, :durationMs) " +
-            "ON CONFLICT(id) DO UPDATE SET durationMs = MAX(durationMs, excluded.durationMs)",
-    )
-    abstract suspend fun upsertSegment(id: String, date: String, pkg: String, startWallMs: Long, durationMs: Long)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    abstract suspend fun insertSegmentIfNew(segment: SegmentEntity): Long
+
+    @Query("UPDATE usage_segment SET durationMs = MAX(durationMs, :durationMs) WHERE id = :id")
+    abstract suspend fun raiseSegmentDuration(id: String, durationMs: Long)
+
+    @Query("SELECT MAX(date) FROM (SELECT date FROM usage_segment UNION ALL SELECT date FROM day_state)")
+    abstract suspend fun newestDate(): String?
 
     @Query("SELECT * FROM day_state WHERE date = :date")
     abstract suspend fun dayState(date: String): DayStateEntity?
@@ -46,7 +48,8 @@ abstract class UsageDao {
     @Transaction
     open suspend fun commit(segment: SegmentEntity?, state: DayStateEntity) {
         if (segment != null) {
-            upsertSegment(segment.id, segment.date, segment.pkg, segment.startWallMs, segment.durationMs)
+            insertSegmentIfNew(segment)
+            raiseSegmentDuration(segment.id, segment.durationMs)
         }
         putDayState(state)
     }

@@ -12,11 +12,13 @@ val keystoreProps = Properties().apply {
 }
 
 val robolectricAndroidAll: Configuration by configurations.creating
+val robolectricAndroidAllCompile: Configuration by configurations.creating
 
 val robolectricRuntimeDir = layout.buildDirectory.dir("robolectric-runtime")
 
 val robolectricRuntime = tasks.register<Sync>("robolectricRuntime") {
     from(robolectricAndroidAll)
+    from(robolectricAndroidAllCompile)
     into(robolectricRuntimeDir)
 }
 
@@ -106,6 +108,7 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     robolectricAndroidAll(libs.robolectric.android.all)
+    robolectricAndroidAllCompile(libs.robolectric.android.all.compile)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.room.testing)
 

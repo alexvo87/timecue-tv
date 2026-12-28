@@ -1,5 +1,10 @@
 package com.timecue.tv.schedule
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.yield
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
@@ -74,7 +79,15 @@ class ScheduleRepository(
                 owner = true
             }
         }
-        if (!owner) return shared.await()
+        if (!owner) {
+            return try {
+                shared.await()
+            } catch (e: CancellationException) {
+                currentCoroutineContext().ensureActive()
+                yield()
+                sync(manual)
+            }
+        }
         try {
             val report = runSync(source, manual)
             shared.complete(report)
@@ -83,7 +96,7 @@ class ScheduleRepository(
             shared.completeExceptionally(e)
             throw e
         } finally {
-            inFlightLock.withLock { inFlight.remove(source.revision) }
+            withContext(NonCancellable) { inFlightLock.withLock { inFlight.remove(source.revision) } }
         }
     }
 

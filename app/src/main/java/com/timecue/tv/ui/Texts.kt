@@ -115,6 +115,7 @@ object Texts {
             DiagKind.SERVICE_CONNECTED -> R.string.diag_kind_service_connected
             DiagKind.SERVICE_STOPPED -> R.string.diag_kind_service_stopped
             DiagKind.USAGE_ACCESS_MISSING -> R.string.diag_kind_usage_access_missing
+            DiagKind.STORE_FAILED -> R.string.diag_kind_store_failed
             null -> return kind
         }
         return context.getString(res)

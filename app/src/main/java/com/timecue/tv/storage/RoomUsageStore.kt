@@ -43,11 +43,14 @@ class RoomUsageStore(private val dao: UsageDao) : UsageStore {
     }
 
     override suspend fun prune(today: LocalDate, keepDays: Long) {
+        val newest = dao.newestDate()?.let(LocalDate::parse) ?: return
+        if (today.isAfter(newest.plusDays(MAX_PRUNE_GAP_DAYS))) return
         dao.pruneBefore(today.minusDays(keepDays).toString())
     }
 
     companion object {
         const val DIAG_KEEP = 50
+        const val MAX_PRUNE_GAP_DAYS = 7L
 
         fun parseMarks(text: String?): Set<Int> =
             text.orEmpty().split(',').mapNotNull { it.trim().toIntOrNull() }.toSet()
